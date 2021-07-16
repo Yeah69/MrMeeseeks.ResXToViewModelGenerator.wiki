@@ -19,7 +19,7 @@ Old solutions I know of and what I don't like about them:
 * https://github.com/XAMLMarkupExtensions/WPFLocalizationExtension
   * A really really awesome project. In fact I've used it until I came up with this project
   * It let's you switch localization on runtime
-  * their slogan is "...is a really the easiest way to localize any type of DependencyProperties or native Properties on DependencyObjects since 2008!" and I believe them
+  * their slogan is "...is really the easiest way to localize any type of DependencyProperties or native Properties on DependencyObjects since 2008!" and I believe them
     * However, "easiest" can mean "as easy as ever accomplished" rather than "as easy as it can possibly get"
     * It is not as bad, as I may have let it seem now, but I just remember a little bit of frustration when I tried to get it going. Once it did run, it actually was realy nice to use
   * It can localize more than `string`s. Which this project isn't capable of. So if that is a requirement of your project, then I recommend WPFLocalizationExtension to you.
