@@ -101,3 +101,20 @@ private class enLocViewModel : ILocViewModel
 ```
 
 This class represents the English localization of the aforementioned sample project. You might ask yourself: Why should it implement `INotifyPropertyChanged` if its values never change? The reason for that is some unpleasant behavior of the binding engine of WPF. If the bound to class doesn't implement `INotifyPropertyChanged` the binding engine might cause memory leaks (see: https://stackoverflow.com/questions/18542940/can-bindings-create-memory-leaks-in-wpf).
+
+### Example of a option class
+
+```csharp 
+private class enLocOptionViewModel : ILocOptionViewModelInternal
+{
+#pragma warning disable 0067
+	public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 0067
+
+	public CultureInfo CultureInfo { get; } = CultureInfo.GetCultureInfo("en");
+
+	public ILocViewModel Create() => new enLocViewModel();
+}
+```
+
+The option class is similar to the localization class. But instead of the key/value-pair properties it has a sole factory method which creates an instance of the corresponding localization class. It's important to note that the factory method is part of a private inner interface, hence not visible externally.
