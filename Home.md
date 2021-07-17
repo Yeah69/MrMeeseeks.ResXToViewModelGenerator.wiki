@@ -12,7 +12,7 @@ Welcome to the MrMeeseeks.ResXToViewModelGenerator wiki!
 ## Problem Statement
 
 Old solutions I know of and what I don't like about them:
-* The IDE (or MSBuild or .Net (Core)?) generated Designer file
+* The ".Designer.cs"-file by the custom tool ResXFileCodeGenerator
   * Nice thing is that you can staticly reference the properties which give some sweat sweat compile time checks
   * However, on runtime it is impossible to switch the localization which lead to awkward situation to ask the user to restart whenever she or he switches the language
 
@@ -118,3 +118,7 @@ private class enLocOptionViewModel : ILocOptionViewModelInternal
 ```
 
 The option class is similar to the localization class. But instead of the key/value-pair properties it has a sole factory method which creates an instance of the corresponding localization class. It's important to note that the factory method is part of a private inner interface, hence not visible externally.
+
+## How it is used
+
+The following descriptions is the recommended usage of the generated code and will focus on WPF project.  
